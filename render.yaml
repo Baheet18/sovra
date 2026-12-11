@@ -3,7 +3,7 @@ services:
     name: sovra-api-proxy
     runtime: node
     rootDir: api-proxy
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     envVars:
       - key: COINGECKO_API_KEY
@@ -12,5 +12,3 @@ services:
         value: pro
       - key: SOLANA_RPC_URL
         value: https://api.mainnet-beta.solana.com
-      - key: PORT
-        value: 3001

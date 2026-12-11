@@ -48,7 +48,7 @@ npm run build && npm start
 
 The CoinGecko key stays on the server. The mobile app never receives it.
 
-`render.yaml` at the repo root deploys this proxy as the Render web service `sovra-api-proxy` (`rootDir: api-proxy`). Set `COINGECKO_API_KEY` in the Render dashboard (`sync: false`). The blueprint already sets `COINGECKO_PLAN=pro`, the public mainnet RPC, and `PORT=3001`.
+`render.yaml` at the repo root deploys this proxy as the Render web service `sovra-api-proxy` (`rootDir: api-proxy`). Set `COINGECKO_API_KEY` in the Render dashboard (`sync: false`). The blueprint sets `COINGECKO_PLAN=pro` and the public mainnet RPC. Render assigns `PORT`; locally the proxy still defaults to `3001`. The build command installs dev dependencies so `tsc` is available when `NODE_ENV=production`.
 
 ### 2. Run `mobile-app` on Android
 

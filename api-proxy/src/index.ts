@@ -17,8 +17,20 @@ import { fetchCoinGecko } from './coingecko';
 import { TtlCache } from './cache';
 
 const PORT = Number(process.env.PORT || 3001);
-const SOLANA_RPC_URL =
-  process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com';
+const DEFAULT_SOLANA_RPC_URL = 'https://api.mainnet-beta.solana.com';
+
+function resolveSolanaRpcUrl(): string {
+  const raw = (process.env.SOLANA_RPC_URL || '').trim().replace(/^['"]|['"]$/g, '');
+  if (/^https?:\/\//i.test(raw)) return raw;
+  if (raw) {
+    console.warn(
+      '[sovra] Ignoring SOLANA_RPC_URL because it does not start with http:// or https://. Using the public mainnet RPC.'
+    );
+  }
+  return DEFAULT_SOLANA_RPC_URL;
+}
+
+const SOLANA_RPC_URL = resolveSolanaRpcUrl();
 
 const USDC_MINT = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const WSOL_MINT = 'So11111111111111111111111111111111111111112';
