@@ -6,13 +6,19 @@
 
 Install `app-release.apk` on a Solana Seeker or any Android device that can sideload a release build. This is the submission build. You do not need to compile the app to try checkout, QR scanning, or wallet connect.
 
+## Judge Testing Utilities (Single-Device Evaluation)
+
+A normal point-of-sale payment needs two devices, and the verified holder tier needs a physical Seeker Genesis Token. The release APK includes two controls so a reviewer can evaluate the full flow on one phone.
+
+**Load Demo Bill (Scanner Screen).** Injects a sample invoice into the checkout drawer without a second screen showing a QR code. Use it to test CoinGecko DEX liquidity checks and Mobile Wallet Adapter signing immediately.
+
+**Simulate Seeker Genesis Holder (Wallet & Identity Sheet).** Lets reviewers on a standard Android phone, or a wallet that does not hold a Genesis token, preview the verified Seeker Genesis holder tier and perk flow.
+
 ---
 
 **Sovra** is a native Android point-of-sale and P2P payment app for the **Solana Seeker** ecosystem. Anyone can request money in their local fiat currency (`NGN`, `USD`, `EUR`, `GBP`, `KES`), and the payer settles using **any long-tail SPL token** in their wallet. **CoinGecko** underwrites liquidity and token security at the counter so the recipient receives **USDC** in one atomic transaction.
 
 ## Screenshots
-
-Drop final captures or short GIFs over these four slots before release. The images below are the current keypad, payment pass, camera scanner, and checkout drawer mockups.
 
 ![Request keypad](mockups/sovra_1_keypad_home.png)
 
@@ -21,8 +27,6 @@ Drop final captures or short GIFs over these four slots before release. The imag
 ![Camera QR scanner](mockups/sovra_3_camera_scanner.png)
 
 ![Checkout drawer](mockups/sovra_4_checkout_drawer.png)
-
-<!-- GIF placeholder: replace with a short recording, for example mockups/sovra_checkout.gif -->
 
 ## Local setup
 
@@ -93,7 +97,7 @@ Tiers at the counter:
 
 Sovra is built as a native Android Expo app, not a web wrapper. `app.json` sets the Android package, adaptive icon, and `expo-camera` permission. `npx expo run:android` compiles the dev client and release APK against the Solana Mobile libraries.
 
-**Mobile Wallet Adapter connect and sign.** `MobileWalletProvider` from `@wallet-ui/react-native-kit` wraps the app with the identity name `Sovra` and URI `https://github.com/Baheet18/sovra` (confirm that repository URL before release). Connect uses `useMobileWallet().connect()`. Sign-in uses `signIn()` with a statement that verifies the `.skr` identity. Checkout uses `@solana-mobile/mobile-wallet-adapter-protocol` `transact`: `authorize` on `solana:mainnet` with that same identity, then `signAndSendTransactions` for the base64 versioned transaction from `api-proxy`. Wallets show the GitHub repository URL on the approval sheet. Seed Vault, Phantom, Solflare, Backpack, and Fake Wallet can all complete that flow.
+**Mobile Wallet Adapter connect and sign.** `MobileWalletProvider` from `@wallet-ui/react-native-kit` wraps the app with the identity name `Sovra` and URI `https://github.com/Baheet18/sovra`. Connect uses `useMobileWallet().connect()`. Sign-in uses `signIn()` with a statement that verifies the `.skr` identity. Checkout uses `@solana-mobile/mobile-wallet-adapter-protocol` `transact`: `authorize` on `solana:mainnet` with that same identity, then `signAndSendTransactions` for the base64 versioned transaction from `api-proxy`. Wallets show the GitHub repository URL on the approval sheet. Seed Vault, Phantom, Solflare, Backpack, and Fake Wallet can all complete that flow.
 
 **`.skr` domain resolution.** `@solana-mobile/skr-domain` forward-resolves a SeekerID (`resolveSkrDomain`) to a wallet address and reverse-resolves the connected wallet (`getPrimarySkrDomain`, `getSkrDomains`). If the Solana Mobile lookup fails, `@onsol/tldparser` is the fallback. The header shows the `.skr` name once the wallet is connected.
 
