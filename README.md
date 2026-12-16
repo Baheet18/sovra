@@ -1,5 +1,7 @@
 # Sovra — Seeker-Native Local-Currency Checkout & Bill-Splitting Terminal
 
+**Website:** [baheet18.github.io/sovra](https://baheet18.github.io/sovra/) · [Privacy](https://baheet18.github.io/sovra/privacy.html) · [Terms](https://baheet18.github.io/sovra/terms.html)
+
 ## Download the APK
 
 **[Download the latest Sovra APK](https://github.com/Baheet18/sovra/releases/latest/download/app-release.apk)**
@@ -97,7 +99,7 @@ Tiers at the counter:
 
 Sovra is built as a native Android Expo app, not a web wrapper. `app.json` sets the Android package, adaptive icon, and `expo-camera` permission. `npx expo run:android` compiles the dev client and release APK against the Solana Mobile libraries.
 
-**Mobile Wallet Adapter connect and sign.** `MobileWalletProvider` from `@wallet-ui/react-native-kit` wraps the app with the identity name `Sovra` and URI `https://github.com/Baheet18/sovra`. Connect uses `useMobileWallet().connect()`. Sign-in uses `signIn()` with a statement that verifies the `.skr` identity. Checkout uses `@solana-mobile/mobile-wallet-adapter-protocol` `transact`: `authorize` on `solana:mainnet` with that same identity, then `signAndSendTransactions` for the base64 versioned transaction from `api-proxy`. Wallets show the GitHub repository URL on the approval sheet. Seed Vault, Phantom, Solflare, Backpack, and Fake Wallet can all complete that flow.
+**Mobile Wallet Adapter connect and sign.** `MobileWalletProvider` from `@wallet-ui/react-native-kit` wraps the app with the identity name `Sovra`, URI `https://baheet18.github.io/sovra/`, and icon `icon.png` on that site. Connect uses `useMobileWallet().connect()`. Sign-in uses `signIn()` with a statement that verifies the `.skr` identity. Checkout uses `@solana-mobile/mobile-wallet-adapter-protocol` `transact`: `authorize` on `solana:mainnet` with that same identity, then `signAndSendTransactions` for the base64 versioned transaction from `api-proxy`. Wallets show Sovra and that website on the approval sheet. Seed Vault, Phantom, Solflare, Backpack, and Fake Wallet can all complete that flow.
 
 **`.skr` domain resolution.** `@solana-mobile/skr-domain` forward-resolves a SeekerID (`resolveSkrDomain`) to a wallet address and reverse-resolves the connected wallet (`getPrimarySkrDomain`, `getSkrDomains`). If the Solana Mobile lookup fails, `@onsol/tldparser` is the fallback. The header shows the `.skr` name once the wallet is connected.
 

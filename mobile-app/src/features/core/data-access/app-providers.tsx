@@ -7,9 +7,9 @@ import { View } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import type { PropsWithChildren, ReactNode } from 'react'
 
-import { APP_NAME, APP_URI, SOLANA_MAINNET_RPC, THEME } from '@/config/app'
+import { APP_ICON, APP_NAME, APP_URI, SOLANA_MAINNET_RPC, THEME } from '@/config/app'
 
-const identity: AppIdentity = { name: APP_NAME, uri: APP_URI }
+const identity: AppIdentity = { name: APP_NAME, uri: APP_URI, icon: APP_ICON }
 const queryClient = new QueryClient()
 const mainnetCluster = createSolanaMainnet({ url: SOLANA_MAINNET_RPC })
 

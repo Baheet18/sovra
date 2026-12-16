@@ -5,8 +5,9 @@
 export const APP_NAME = 'Sovra'
 export const APP_TAGLINE = 'Local-currency checkout powered by long-tail liquidity'
 export const APP_SCHEME = 'sovra'
-// Confirm the exact GitHub repository URL before release.
-export const APP_URI = 'https://github.com/Baheet18/sovra'
+// Trailing slash so the wallet resolves icon.png on this site, not the host root.
+export const APP_URI = 'https://baheet18.github.io/sovra/'
+export const APP_ICON = 'icon.png'
 
 export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3001'
 

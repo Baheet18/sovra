@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sovra.app",
+      "sha256_cert_fingerprints": [
+        "81:B3:8F:16:62:D8:20:5F:26:70:EF:79:22:09:96:1E:7B:9A:46:7D:3D:E0:A1:20:66:AA:72:F8:7E:75:98:9F"
+      ]
+    }
+  }
+]

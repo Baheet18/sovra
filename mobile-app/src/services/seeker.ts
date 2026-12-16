@@ -12,7 +12,7 @@ import { TOKEN_PROGRAM_ID } from '@solana/spl-token'
 import { Connection, LAMPORTS_PER_SOL, PublicKey } from '@solana/web3.js'
 import bs58 from 'bs58'
 
-import { APP_NAME, APP_URI, SOLANA_MAINNET_RPC, WSOL_MINT } from '@/config/app'
+import { APP_ICON, APP_NAME, APP_URI, SOLANA_MAINNET_RPC, WSOL_MINT } from '@/config/app'
 
 const kitRpc = createSolanaRpc(SOLANA_MAINNET_RPC)
 const web3Connection = new Connection(SOLANA_MAINNET_RPC, 'confirmed')
@@ -180,7 +180,7 @@ export async function signAndSendBase64Transaction(
   const signatureBase64 = await transact(async (wallet) => {
     await wallet.authorize({
       chain: 'solana:mainnet',
-      identity: { name: APP_NAME, uri: APP_URI },
+      identity: { name: APP_NAME, uri: APP_URI, icon: APP_ICON },
       auth_token: authToken ?? undefined,
     })
 
